@@ -1,0 +1,23 @@
+.prueba{--barra-h:58px}
+.prueba .pie{--pie-extra:var(--barra-h)}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:10px;min-height:var(--barra-h);padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(11,13,19,.96);color:#F3F5F9;font:500 13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-top:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.barra__marca{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:rgba(147,171,255,.14);color:#A9BCFF}
+.barra__marca .ic{width:18px;height:18px}
+.barra__txt{flex:1;min-width:0}
+.barra__txt [data-si]{display:none}
+.barra[data-estado=inicio] [data-si~=inicio],.barra[data-estado=abierta] [data-si~=abierta],.barra[data-estado=demo] [data-si~=demo],.barra[data-estado=frenada] [data-si~=frenada],.barra[data-estado=equipo] [data-si~=equipo],.barra[data-estado=terminada] [data-si~=terminada]{display:inline}
+.barra__txt b{white-space:nowrap;font:700 14.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;color:#FFD166;letter-spacing:.02em}
+.barra__largo{display:none}
+.barra__btn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:#3D63F0;color:#fff;font-weight:650;text-decoration:none;white-space:nowrap}
+.barra__btn:hover{background:#2F54DE}
+.barra__btn .ic{width:18px;height:18px}
+.barra[data-estado=frenada] .barra__btn,.barra[data-estado=equipo] .barra__btn{display:none}
+.barra__ok{color:#7EE2A8}
+@media (min-width:720px){.barra{justify-content:center;gap:16px;font-size:14.5px}.barra__txt b{font-size:15px}.barra__btn{padding:0 16px}.barra__txt{flex:0 1 auto}.barra__largo{display:inline}}
+html.captura .barra,html.captura .flotante,html.video .barra,html.video .flotante{display:none!important}
+#mw-barra,#mw-barra *{box-sizing:border-box}
+#mw-barra{--barra-h:58px}
+#mw-barra p{margin:0;color:inherit}
+.mw[data-firma-miwebya]{margin:0;padding:1rem;text-align:center;font:500 .8125rem/1.4 system-ui;color:#eee;background:#17171a}
+body:has(#mw-barra) .mw[data-firma-miwebya]{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+html.captura .mw[data-firma-miwebya],html.video .mw[data-firma-miwebya]{padding-bottom:1rem!important}

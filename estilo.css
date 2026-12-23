@@ -1,0 +1,243 @@
+@font-face {
+  font-family: "Big Shoulders Display";
+  src: url("assets/fuentes/big-shoulders-display-700-800-latin.woff2") format("woff2");
+  font-weight: 700 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("assets/fuentes/barlow-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("assets/fuentes/barlow-600-latin.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Magenta de sus placas, gris de la pared del local, luces de los periféricos */
+:root {
+  --ciruela: #8c2560;
+  --ciruela-honda: #56143a;
+  --noche: #2c0d20;
+  --pared: #e7e6e9;
+  --blanco: #ffffff;
+  --rgb: linear-gradient(90deg, #ff2f8e, #ff8a2b 28%, #37d94f 55%, #19c3d8 78%, #4a6bff);
+  --margen: clamp(1.25rem, 5vw, 5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  --acc: #8c2560;
+  --acc-ink: #ffffff;
+  --acc-c: #7a1e53;
+  --acc-s: #f3dfea;
+  --tx: #2c0d20;
+  --mut: #5f4a57;
+  --linea: #cbc3c9;
+  --panel: #ffffff;
+  --campo: #f5f3f6;
+  --f-tit: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --f-txt: "Barlow", Arial, sans-serif;
+  --cat-radio: 6px;
+  --barra-radio: 8px;
+  margin: 0;
+  background: var(--pared);
+  color: var(--tx);
+  font: 400 1.125rem/1.5 var(--f-txt);
+}
+
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+
+h1, h2 {
+  font-family: var(--f-tit);
+  font-weight: 800;
+  line-height: .95;
+  text-wrap: balance;
+}
+h2 { font-size: clamp(2.75rem, 5.2vw, 5rem); }
+h3 { font-size: 1.375rem; font-weight: 600; line-height: 1.25; }
+
+:focus-visible { outline: 3px solid #19c3d8; outline-offset: 4px; }
+
+.marca {
+  font-family: var(--f-tit);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* El botón es una tecla: tiene canto y baja al apretarla */
+.tecla {
+  display: inline-block;
+  padding: .85rem 1.75rem .95rem;
+  border-radius: 8px;
+  background: var(--blanco);
+  color: var(--ciruela-honda);
+  box-shadow: 0 7px 0 #d9a9c4;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: transform .12s, box-shadow .12s;
+}
+.tecla:hover { transform: translateY(2px); box-shadow: 0 5px 0 #d9a9c4; }
+.tecla:active { transform: translateY(6px); box-shadow: 0 1px 0 #d9a9c4; }
+.tecla--ciruela { background: var(--ciruela); color: var(--blanco); box-shadow: 0 7px 0 var(--ciruela-honda); }
+.tecla--ciruela:hover { box-shadow: 0 5px 0 var(--ciruela-honda); }
+.tecla--ciruela:active { box-shadow: 0 1px 0 var(--ciruela-honda); }
+
+/* Tira de luz al borde de cada foto */
+.luz { position: relative; overflow: hidden; min-width: 0; }
+.luz img { width: 100%; height: 100%; object-fit: cover; }
+.luz::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 7px;
+  background: var(--rgb);
+  transform-origin: left;
+}
+
+/* Portada */
+.portada {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--ciruela);
+  color: var(--blanco);
+}
+.portada__texto { padding: 1.5rem var(--margen) 2.75rem; }
+.portada h1 {
+  margin-top: 2rem;
+  font-size: clamp(2.9rem, 14vw, 4.5rem);
+  line-height: .92;
+}
+.portada__bajada { max-width: 32ch; margin: 1.25rem 0 1.5rem; font-size: 1.1875rem; }
+.portada__foto { aspect-ratio: 1; }
+.portada__foto img { object-position: 50% 55%; }
+
+/* Catálogo */
+.tienda { padding: 3.5rem var(--margen) 4rem; }
+.tienda > * { max-width: 72rem; margin-inline: auto; min-width: 0; }
+#catalogo { scroll-margin-top: 1.5rem; }
+.cat { color: var(--tx); }
+.cat h2 { font-family: var(--f-tit); font-weight: 800; }
+.cat__grupo { min-width: 0; }
+.cat__catfoto { overflow: hidden; border-radius: 6px; }
+.cat__catfoto img { width: 100%; height: 100%; object-fit: cover; }
+/* La caja del monitor ya se ve en el producto: sin franja en Monitores */
+.cat__catfoto:has(img[src$="fotos/3.webp"]) { display: none; }
+/* Los auriculares quedan solo en la portada: este ítem va sin foto.
+   Se colapsa sin sacarlo de su celda, para no correr el nombre ni el precio */
+.cat__prod img[src$="fotos/9.webp"] { visibility: hidden; width: 0; height: 0; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; }
+/* El combo se ve con las cajas y rótulos completos; solo queda afuera el pie de la placa, con la otra dirección */
+.tienda .cat__catfoto:has(img[src$="fotos/11.webp"]) { width: 100%; max-width: 30rem; height: auto; max-height: none; aspect-ratio: auto; margin-inline: auto; }
+.tienda .cat__catfoto img[src$="fotos/11.webp"] { width: 100%; height: auto; max-height: none; aspect-ratio: 1280 / 1340; object-fit: cover; object-position: 50% 23%; }
+/* La caja del VA27E queda solo en la sección de retiro: el monitor va sin miniatura */
+.cat__prod img[src$="fotos/5.webp"] { visibility: hidden; width: 0; height: 0; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; }
+/* Esta foto se ve entera en la sección de armado */
+.cat__catfoto:has(img[src$="fotos/2.webp"]) { display: none; }
+.cat__prod { min-width: 0; }
+/* Que la opción elegida se lea con su precio completo */
+.cat__prod select { min-width: 12.5rem; max-width: 100%; }
+.cat__nom { font-weight: 600; overflow-wrap: anywhere; }
+.cat__precio { color: var(--acc-c); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cat__agregar {
+  border-radius: 6px;
+  background: var(--acc);
+  color: var(--acc-ink);
+  font-family: var(--f-txt);
+  font-weight: 600;
+  box-shadow: 0 4px 0 var(--ciruela-honda);
+}
+.cat__agregar:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ciruela-honda); }
+.cat__paso { color: var(--tx); font-variant-numeric: tabular-nums; }
+.carro-boton { background: var(--acc); color: var(--acc-ink); font-family: var(--f-txt); font-weight: 600; }
+.carro { background: var(--panel); color: var(--tx); font-family: var(--f-txt); }
+.carro__cab { border-bottom: 1px solid var(--linea); }
+.carro__pie { border-top: 1px solid var(--linea); background: var(--panel); }
+.carro__enviar { border-radius: 8px; background: var(--acc); color: var(--acc-ink); font-weight: 600; }
+
+/* Armado y mantenimiento */
+.taller {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--noche);
+  color: var(--blanco);
+}
+.taller__foto { aspect-ratio: 1; }
+.taller__texto { padding: 3rem var(--margen) 3.5rem; }
+.taller__intro { max-width: 36ch; margin: 1.25rem 0 2.5rem; font-size: 1.3125rem; line-height: 1.45; }
+.taller h3 + p { max-width: 44ch; margin-top: .5rem; }
+.taller__contacto { max-width: 44ch; margin-top: 1.5rem; }
+.taller strong { font-weight: 600; white-space: nowrap; }
+
+/* Entrega, local y pagos */
+.local {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3.5rem;
+  padding-top: 4rem;
+}
+.local__texto { padding-inline: var(--margen); }
+.datos { display: grid; gap: 1.5rem; margin: 2.25rem 0 2.5rem; }
+.datos dt { color: var(--mut); }
+.datos dd { max-width: 34ch; font-size: 1.375rem; font-weight: 600; line-height: 1.3; }
+.local__foto { aspect-ratio: 1 / 1.05; }
+
+/* Cierre, con lugar para la barra del pedido */
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75rem 2rem;
+  padding: 2.25rem var(--margen) 7rem;
+  background: var(--ciruela);
+  color: var(--blanco);
+}
+
+@media (min-width: 860px) {
+  .portada {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    height: clamp(36rem, 92svh, 54rem);
+  }
+  .portada__texto { display: flex; flex-direction: column; align-items: flex-start; padding-block: 2.5rem 4rem; }
+  .portada h1 { margin-top: auto; font-size: clamp(4rem, 7.4vw, 7.5rem); line-height: .88; }
+  .portada__bajada { font-size: 1.375rem; margin: 1.75rem 0 2rem; }
+  .portada__foto { aspect-ratio: auto; min-height: 0; }
+
+  .tienda { padding-block: 6rem; }
+
+  .taller { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .taller__foto { max-height: 50rem; width: 100%; }
+  .taller__texto { align-self: center; padding-block: 4rem; }
+
+  .local {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 0;
+    align-items: center;
+    padding: 6rem var(--margen) 6rem 0;
+  }
+  .datos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; margin-block: 3rem; }
+}
+
+/* Al llegar, se enciende el equipo: corre la tira y la foto toma luz */
+@media (prefers-reduced-motion: no-preference) {
+  .portada .luz::after { animation: tira 1.4s .2s cubic-bezier(.6, 0, .2, 1) both; }
+  [data-mw-aparecer].mw-aparecio .luz::after { animation: tira 1.2s cubic-bezier(.6, 0, .2, 1) both; }
+  .taller.mw-aparecio .luz img { animation: encender 1.5s .15s ease-out both; }
+}
+@keyframes tira { from { transform: scaleX(0); } }
+@keyframes encender { from { filter: brightness(.3) saturate(.4); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tecla { transition: none; }
+}
